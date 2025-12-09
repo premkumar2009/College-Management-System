@@ -1,0 +1,24 @@
+version: '3.8'
+
+services:
+  postgres:
+    image: postgres:14
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: ucmsdb
+      POSTGRES_USER: ucms_user
+      POSTGRES_PASSWORD: ucms_pass
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    networks:
+      - ucms-net
+
+volumes:
+  pgdata:
+
+networks:
+  ucms-net:
+    driver: bridge
+
+# Note: This override defines a local Postgres service and volume. It expects the services in docker-compose.yml
+# to reference environment variables from a .env file at the compose root.
